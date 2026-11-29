@@ -1,0 +1,674 @@
+/* Every rule is scoped under .retro so the lookbook's global styles stay untouched. */
+
+.retro {
+  --retro-blue: #016799;
+  --retro-tab: #eeeecd;
+  --retro-tab-line: #676760;
+  --retro-cream: #ffffee;
+  --retro-gold: #ffcc66;
+  --retro-orange: #cc6600;
+  --retro-link: #003399;
+  --retro-panel: #e7ebf7;
+  --retro-panel-line: #8ca6cf;
+  --retro-green: #339900;
+  --retro-verdana: Verdana, 'DejaVu Sans', Geneva, Arial, sans-serif;
+  --retro-times: 'Times New Roman', 'Liberation Serif', Times, serif;
+  --retro-condensed: 'Fira Sans Condensed', 'Arial Narrow', 'Liberation Sans Narrow', Arial, sans-serif;
+
+  min-width: 800px;
+  min-height: 100vh;
+  background: #fff;
+  color: #000;
+  font-family: var(--retro-times);
+  font-size: 16px;
+  line-height: 22px;
+  -webkit-font-smoothing: auto;
+}
+
+.retro a {
+  color: var(--retro-link);
+  text-decoration: underline;
+}
+
+.retro a:hover {
+  color: var(--retro-orange);
+}
+
+.retro ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.retro-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Masthead: logo, the two tab rows, account links */
+
+.retro-masthead {
+  position: relative;
+  width: 660px;
+  height: 83px;
+  margin: 0 auto;
+}
+
+.retro-logo {
+  position: absolute;
+  top: 3px;
+  left: 0;
+}
+
+.retro a.retro-logo,
+.retro a.retro-logo:hover {
+  color: #000;
+  text-decoration: none;
+}
+
+.retro-wordmark {
+  display: inline-block;
+  font-family: var(--retro-condensed);
+  font-size: 31px;
+  line-height: 29px;
+  letter-spacing: -0.3px;
+  color: #000;
+}
+
+.retro-wordmark-text {
+  display: block;
+}
+
+.retro-wordmark-text b {
+  font-weight: 700;
+}
+
+.retro-wordmark-swoosh {
+  display: block;
+  width: 62%;
+  height: 0.36em;
+  margin: -0.06em 0 0 5%;
+}
+
+.retro-wordmark--small {
+  font-size: 26px;
+  line-height: 23px;
+}
+
+.retro-tab-row {
+  position: absolute;
+  display: flex;
+}
+
+.retro-tab-row--upper {
+  top: 25px;
+  left: 172px;
+  height: 34px;
+}
+
+.retro-tab-row--lower {
+  top: 55px;
+  left: 48px;
+  height: 28px;
+  z-index: 1;
+}
+
+.retro-tab-row li {
+  flex: none;
+  height: 100%;
+}
+
+.retro-tab-row li + li {
+  margin-left: -1px;
+}
+
+.retro a.retro-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  border: 1px solid var(--retro-tab-line);
+  border-bottom: 0;
+  border-radius: 9px 9px 0 0;
+  background: var(--retro-tab);
+  box-shadow:
+    inset 1px 1px 0 #fffff4,
+    inset -1px 0 0 #c9c9ae;
+  color: #33332b;
+  font-family: var(--retro-condensed);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 10px;
+  letter-spacing: 0.02em;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.retro-tab-row--upper .retro-tab {
+  padding-bottom: 4px;
+}
+
+.retro a.retro-tab:hover {
+  background: #fbfbe4;
+  color: #000;
+}
+
+.retro a.retro-tab--active,
+.retro a.retro-tab--active:hover {
+  position: relative;
+  border-color: #014a6e;
+  background: var(--retro-blue);
+  box-shadow: inset 1px 1px 0 #3f8fb8;
+  color: #ffcc33;
+}
+
+.retro-account {
+  position: absolute;
+  top: 5px;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  width: 95px;
+  font-family: var(--retro-condensed);
+  font-weight: 700;
+}
+
+.retro-account-top {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  align-self: center;
+}
+
+.retro-cart {
+  display: block;
+  line-height: 0;
+}
+
+.retro-account-rule {
+  width: 1px;
+  height: 17px;
+  background: #333;
+}
+
+.retro a.retro-help {
+  color: #111;
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+}
+
+.retro a.retro-your-account {
+  display: block;
+  width: 93px;
+  border: 1px solid var(--retro-tab-line);
+  border-radius: 9px;
+  background: linear-gradient(#fffff4, var(--retro-tab) 55%, #c9c9ae);
+  box-shadow: 1px 1px 0 #939390;
+  color: #33332b;
+  font-size: 11px;
+  line-height: 15px;
+  letter-spacing: 0.03em;
+  text-align: center;
+  text-decoration: none;
+}
+
+.retro a.retro-help:hover,
+.retro a.retro-your-account:hover {
+  color: var(--retro-orange);
+}
+
+/* Blue section bar and greeting strip */
+
+.retro-subnav {
+  background: var(--retro-blue);
+}
+
+.retro-subnav ul {
+  display: flex;
+  width: 656px;
+  height: 31px;
+  margin: 0 auto;
+}
+
+.retro-subnav li {
+  position: relative;
+  flex: 1;
+}
+
+.retro-subnav li::before,
+.retro-subnav li:last-child::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  height: 17px;
+  background: #fff;
+}
+
+.retro-subnav li:last-child::after {
+  right: 0;
+  left: auto;
+}
+
+.retro .retro-subnav a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #fff;
+  font-family: var(--retro-condensed);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 12px;
+  letter-spacing: 0.02em;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.retro .retro-subnav a:hover {
+  color: #ffcc33;
+}
+
+.retro-hello {
+  margin: 0;
+  padding: 1px 0 2px;
+  background: var(--retro-cream);
+  font-family: var(--retro-verdana);
+  font-size: 14.5px;
+  line-height: 18px;
+  text-align: center;
+}
+
+.retro-hello b {
+  color: var(--retro-orange);
+}
+
+/* Three-column body */
+
+.retro-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 20px 6px 48px 0;
+}
+
+.retro-left {
+  flex: 0 0 188px;
+}
+
+.retro-center {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-top: 2px;
+}
+
+.retro-right {
+  flex: 0 0 193px;
+  margin-top: 5px;
+  border: 1px solid var(--retro-panel-line);
+  border-radius: 12px 12px 0 0;
+  font-family: var(--retro-verdana);
+  font-size: 14.5px;
+  line-height: 19px;
+}
+
+/* Left column */
+
+.retro-zshops {
+  display: flex;
+  gap: 6px;
+  padding: 6px 4px 5px 8px;
+  border: 1px solid #d8d9b2;
+  border-left: 0;
+}
+
+.retro-zshops p {
+  margin: 0;
+}
+
+.retro-zshops-badge {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 50px;
+  margin-top: 3px;
+  border: 1px solid #b9b9a0;
+  border-top-color: #555;
+  border-left-color: #555;
+  color: var(--retro-link);
+  font-family: var(--retro-condensed);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.retro-zshops-badge i {
+  color: var(--retro-orange);
+  font-size: 17px;
+}
+
+.retro-box {
+  margin-top: 22px;
+}
+
+.retro-box-title {
+  margin: 0;
+  padding: 3px 8px 4px;
+  border-radius: 0 11px 0 0;
+  background: var(--retro-blue);
+  color: #fff;
+  font-family: var(--retro-verdana);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 15px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.retro-search form {
+  padding: 4px 4px 20px;
+  border-right: 1px solid #a8a48e;
+  border-bottom: 1px solid #a8a48e;
+  background: var(--retro-gold);
+}
+
+.retro-search select,
+.retro-search input {
+  display: block;
+  height: 22px;
+  margin: 0;
+  border: 1px solid #7f7f7f;
+  border-radius: 0;
+  background-color: #fff;
+  color: #000;
+  font-family: Arial, 'Liberation Sans', sans-serif;
+  font-size: 14px;
+}
+
+.retro-search select {
+  width: 150px;
+  padding: 0 2px;
+}
+
+.retro-search input {
+  width: 131px;
+  padding: 1px 3px;
+  border-color: #7f7f7f #d4d0c8 #d4d0c8 #7f7f7f;
+}
+
+.retro-search-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 2px;
+}
+
+.retro-go {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid #a2481c;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #e08a55, #cc6633 60%, #b4521f);
+  color: #fff;
+  font-family: var(--retro-condensed);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.retro-go:hover {
+  background: radial-gradient(circle at 35% 30%, #f0a070, #dd7440 60%, #c05c26);
+}
+
+.retro-browse ul {
+  padding: 7px 30px 10px 21px;
+  border-right: 1px solid #a8a48e;
+  border-bottom: 1px solid #a8a48e;
+  list-style: disc;
+  color: var(--retro-link);
+}
+
+.retro-browse li {
+  margin-bottom: 6.5px;
+  font-family: var(--retro-verdana);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 18px;
+}
+
+/* Center column */
+
+.retro-crumbs,
+.retro-seasonal,
+.retro-kicker {
+  margin: 0;
+  font-family: var(--retro-verdana);
+}
+
+.retro-crumbs {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 18px;
+}
+
+.retro-seasonal {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 13px;
+  font-size: 14.5px;
+  line-height: 18px;
+}
+
+.retro-seasonal svg {
+  flex: none;
+}
+
+.retro-promo {
+  display: flex;
+  justify-content: center;
+  margin: 20px 0 15px;
+}
+
+.retro-promo-art {
+  max-width: 100%;
+  height: auto;
+}
+
+.retro-headline {
+  margin: 0;
+  color: var(--retro-orange);
+  font-family: var(--retro-verdana);
+  font-size: 17px;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 21px;
+}
+
+.retro-copy {
+  margin: 0;
+  font-size: 17px;
+  line-height: 23px;
+}
+
+.retro-subhead {
+  margin: 22px 0 0;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 22px;
+}
+
+.retro-bullets {
+  font-size: 17px;
+}
+
+.retro-bullets li::before {
+  content: '\2022\00a0';
+}
+
+.retro-kicker {
+  margin-top: 18px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 18px;
+}
+
+.retro-feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding-left: 16px;
+}
+
+.retro-book-cover {
+  flex: none;
+  margin-top: 4px;
+}
+
+.retro-notice-back {
+  margin-top: 22px;
+}
+
+/* Right column */
+
+.retro-whatsnew-head {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 3px 2px 4px;
+  border-bottom: 1px solid var(--retro-panel-line);
+  border-radius: 11px 11px 0 0;
+  background: var(--retro-panel);
+}
+
+.retro-whatsnew-head svg {
+  flex: none;
+}
+
+.retro-whatsnew-kicker {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 2px;
+  font-size: 11px;
+  font-style: italic;
+  line-height: 14px;
+  white-space: nowrap;
+}
+
+.retro-whatsnew-kicker::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #333;
+}
+
+.retro-whatsnew-head .retro-wordmark-swoosh {
+  display: none;
+}
+
+.retro-whatsnew-signin {
+  margin: 0;
+  padding: 2px 4px 1px;
+  text-align: center;
+}
+
+.retro-whatsnew-signin b {
+  color: var(--retro-orange);
+}
+
+.retro a.retro-strong-link {
+  font-weight: 700;
+}
+
+.retro-panel-title {
+  position: relative;
+  margin: 0;
+  padding: 1px 6px 2px;
+  border-top: 1px solid #c1cee7;
+  border-bottom: 1px solid #c1cee7;
+  background: var(--retro-panel);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 17px;
+  text-align: right;
+}
+
+.retro-panel-title::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  right: 8px;
+  border: 8px solid transparent;
+  border-top-color: var(--retro-panel);
+  border-bottom: 0;
+}
+
+.retro-icon-list {
+  padding: 9px 3px 0;
+}
+
+.retro-icon-list li,
+.retro-mover-title {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+}
+
+.retro-icon-list li {
+  margin-bottom: 5px;
+}
+
+.retro-category-icon {
+  flex: none;
+}
+
+.retro-more {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 4px 0 2px;
+  padding-left: 17px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.retro-more svg {
+  flex: none;
+}
+
+.retro-movers {
+  padding: 7px 3px 8px;
+}
+
+.retro-movers li {
+  margin-bottom: 2px;
+}
+
+.retro-gain {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding-left: 3px;
+  color: var(--retro-green);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.retro-mover-credit {
+  display: block;
+  padding-left: 25px;
+}
