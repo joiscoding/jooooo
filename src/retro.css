@@ -40,6 +40,14 @@ a {
   -webkit-tap-highlight-color: transparent;
 }
 
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #ff9900;
+  outline-offset: 2px;
+}
+
 .retro-page {
   width: 100%;
   min-height: 100vh;
@@ -273,7 +281,7 @@ a {
 
 .storefront {
   display: grid;
-  grid-template-columns: 188px minmax(440px, 1fr) 197px;
+  grid-template-columns: 188px minmax(350px, 1fr) 197px;
   width: min(1024px, 100%);
   margin: 22px auto 0;
   column-gap: 9px;
@@ -805,7 +813,7 @@ footer p {
   border: 0;
 }
 
-@media (max-width: 800px) {
+@media (max-width: 759px) {
   .tabs-upper {
     display: none;
   }
