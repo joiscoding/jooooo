@@ -15,6 +15,10 @@ npm run dev
 
 Open the URL shown (usually `http://localhost:5173`).
 
+## Retro tab landing page
+
+`http://localhost:5173/retro` is a standalone recreation of a year-2000 tabbed storefront home page (two rows of store tabs, three-column body). It renders outside the lookbook layout; its code and scoped styles live in `src/pages/retro/`. Tabs switch the active store at `/retro/<store>`, but only the Welcome page has content.
+
 ## MVP checklist
 
 | Feature | Status |
