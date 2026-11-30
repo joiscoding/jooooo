@@ -1,0 +1,28 @@
+Fonts in this folder
+====================
+
+Gridfit Serif
+  Files: GridfitSerif-Regular.woff2, GridfitSerif-Bold.woff2
+  A Modified Version of Liberation Serif 2.1.5 (Regular and Bold), made by
+  scripts/build-gridfit-serif.py. What changed:
+    - every advance width is snapped to its grid-fitted value at 16 pixels
+      per em, and each outline is re-centred in its new width
+    - the glyph set is cut down to Latin-1 and a few punctuation marks
+    - hinting, kerning and layout tables are dropped
+    - vertical metrics are set for a 20px line with the baseline 16px down
+    - the family is renamed, because "Liberation" is a Reserved Font Name
+  Licence: SIL Open Font License 1.1. See OFL-GridfitSerif.txt.
+
+Fira Sans Condensed
+  Files: FiraSansCondensed-Regular.subset.woff2,
+         FiraSansCondensed-Medium.subset.woff2,
+         FiraSansCondensed-SemiBold.subset.woff2,
+         FiraSansCondensed-Bold.subset.woff2
+  Fira Sans Condensed 4.203, cut down to Basic Latin and the registered
+  sign, without hinting. Outlines and metrics are unchanged.
+  Licence: SIL Open Font License 1.1. See OFL-FiraSansCondensed.txt.
+
+Verdana and Arial
+  Not shipped. The page uses the copies installed on the reader's machine.
+  ../verdanaWidths.ts holds advance widths only (numbers, no outlines),
+  read from Verdana's device-metrics table by scripts/build-verdana-widths.py.

@@ -4,8 +4,9 @@ import { HomeGallery } from './pages/HomeGallery';
 import { LookDetail } from './pages/LookDetail';
 import { AlbumsList } from './pages/AlbumsList';
 import { AlbumDetail } from './pages/AlbumDetail';
+import { Amazon2000Page } from './retro-amazon/Amazon2000Page';
 
-export default function App() {
+function Lookbook() {
   return (
     <Layout>
       <Routes>
@@ -15,5 +16,14 @@ export default function App() {
         <Route path="/albums/:albumId" element={<AlbumDetail />} />
       </Routes>
     </Layout>
+  );
+}
+
+export default function App() {
+  return (
+    <Routes>
+      <Route path="/amazon-2000" element={<Amazon2000Page />} />
+      <Route path="*" element={<Lookbook />} />
+    </Routes>
   );
 }
