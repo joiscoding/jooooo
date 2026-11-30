@@ -1,0 +1,693 @@
+/*
+ * Amazon.com home page, July 2000 — a recreation.
+ *
+ * The original was laid out with tables in quirks mode and drawn with
+ * grid-fitted Windows fonts. Everything here is scoped under .az and spells
+ * out the resulting metrics (line heights, baselines, underline offsets), so
+ * the page lands on the same pixels in a modern browser.
+ */
+
+@font-face {
+  font-family: 'Gridfit Serif';
+  src: url('./fonts/GridfitSerif-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: 'Gridfit Serif';
+  src: url('./fonts/GridfitSerif-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: 'Az Label';
+  src: url('./fonts/FiraSansCondensed-Regular.subset.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: 'Az Label';
+  src: url('./fonts/FiraSansCondensed-Medium.subset.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: 'Az Label';
+  src: url('./fonts/FiraSansCondensed-SemiBold.subset.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: 'Az Label';
+  src: url('./fonts/FiraSansCondensed-Bold.subset.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+}
+
+/*
+ * Arial by its face names. Some Linux setups alias the family name to a
+ * metric-compatible clone even when the real font is installed.
+ */
+@font-face {
+  font-family: 'Az Arial';
+  src: local('Arial'), local('ArialMT');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Az Arial';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Az Arial';
+  src: local('Arial Italic'), local('Arial-ItalicMT');
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'Az Arial';
+  src: local('Arial Bold Italic'), local('Arial-BoldItalicMT');
+  font-weight: 700;
+  font-style: italic;
+}
+
+html.az-html,
+html.az-html body {
+  background: #fff;
+}
+
+/* ---------------------------------------------------------------- base -- */
+
+.az {
+  --az-link: #003399;
+  --az-link-bright: #0000ff;
+  --az-link-active: #ff9933;
+  --az-teal: #006699;
+  --az-orange: #cc6600;
+  --az-green: #339900;
+  --az-khaki: #cccc99;
+  --az-slate: #708090;
+  --az-periwinkle: #8ca6ce;
+  --az-serif: 'Gridfit Serif', 'Times New Roman', Times, serif;
+  /* Keep in step with FAMILY in Verdana.tsx. */
+  --az-sans: Verdana, 'DejaVu Sans', Geneva, sans-serif;
+  --az-label: 'Az Label', 'Arial Narrow', Arial, sans-serif;
+  --az-arial: 'Az Arial', Arial, Helvetica, 'Liberation Sans', sans-serif;
+
+  min-height: 100vh;
+  padding: 8px;
+  background: #fff;
+  color: #000;
+  font: 400 16px/20px var(--az-serif);
+  text-align: left;
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+.az-page {
+  width: 100%;
+  min-width: 780px;
+  max-width: 922px;
+  margin: 0 auto;
+  /* Centre on a whole pixel so the 1px artwork stays crisp. */
+  margin-left: max(0px, round(down, (100% - 922px) / 2, 1px));
+}
+
+.az a {
+  color: var(--az-link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-skip-ink: none;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.az a:active {
+  color: var(--az-link-active);
+}
+
+.az a.az-link-bright {
+  color: var(--az-link-bright);
+}
+
+.az a.az-link-bright:active {
+  color: var(--az-link-active);
+}
+
+.az a:focus-visible,
+.az button:focus-visible {
+  outline: 1px dotted #000;
+  outline-offset: 1px;
+}
+
+.az b {
+  font-weight: 700;
+}
+
+.az img,
+.az svg {
+  display: inline;
+  max-width: none;
+  vertical-align: baseline;
+}
+
+.az :where(p, ul, h1, h2, form) {
+  margin: 0;
+  padding: 0;
+}
+
+.az :where(ul) {
+  list-style: none;
+}
+
+.az :where(h1, h2) {
+  font: inherit;
+}
+
+/* ---------------------------------------------------------- typography -- */
+
+/* Verdana text. The Verdana component sets these and spaces the words. */
+.az-sans {
+  font-family: var(--az-sans);
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* "size -2" */
+.az-sans-10 {
+  font-size: 10px;
+  line-height: 12px;
+}
+
+/* "size -1": 16px lines, baseline 13px down. */
+.az-sans-13 {
+  font-size: 13px;
+  line-height: 16px;
+}
+
+/* Headlines sit on 18px lines. */
+.az-sans-16 {
+  font-size: 16px;
+  line-height: 18px;
+}
+
+.az-bold {
+  font-weight: 700;
+}
+
+.az-italic {
+  font-style: italic;
+}
+
+.az-sans a {
+  text-underline-offset: 1px;
+}
+
+.az-title {
+  color: var(--az-orange);
+}
+
+/* "size -1" serif, spaced to the whole-pixel widths Windows gave it. */
+.az-small {
+  font-size: 13px;
+  letter-spacing: 0.173px;
+}
+
+/* Serif text inside a Verdana block. It opens that line up to 20px. */
+.az-serif {
+  font: 400 16px/20px var(--az-serif);
+  word-spacing: 0;
+}
+
+.az-orange {
+  color: var(--az-orange);
+}
+
+.az-green {
+  color: var(--az-green);
+}
+
+/*
+ * First word of a centred line that has an odd pixel left over. Whole-pixel
+ * layout gave that pixel to the left side.
+ */
+.az-odd-line {
+  margin-left: 1px;
+}
+
+/* A paragraph break: one blank 16px between blocks. */
+.az-p {
+  margin: 16px 0;
+}
+
+/* One blank line of body text above. */
+.az-skip-line {
+  margin-top: 20px;
+}
+
+.az-clear-left {
+  clear: left;
+}
+
+/* ----------------------------------------------------------------- art -- */
+
+.az-art {
+  position: relative;
+  display: inline-block;
+  vertical-align: baseline;
+  line-height: 0;
+  flex: none;
+}
+
+.az .az-art > svg,
+.az .az-art > img {
+  display: block;
+}
+
+.az-art-center {
+  display: block;
+  margin: 0 auto;
+  margin-left: max(0px, round(down, (100% - 590px) / 2, 1px));
+}
+
+.az-hit {
+  position: absolute;
+  display: block;
+}
+
+/* A link that is nothing but a piece of art, on a line of its own. */
+.az-artlink {
+  display: block;
+  line-height: 0;
+}
+
+.az-art > svg {
+  will-change: transform;
+}
+
+.az svg text {
+  text-rendering: geometricPrecision;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.az-label {
+  font: 500 10.13px var(--az-label);
+}
+
+.az-label-nav {
+  font-size: 11.58px;
+}
+
+.az-label-wide {
+  font-weight: 600;
+}
+
+.az-arial {
+  font: 700 12px var(--az-arial);
+}
+
+.az-verdana {
+  font: 700 10px var(--az-sans);
+}
+
+.az-logo-bold {
+  font: 700 28px var(--az-label);
+}
+
+.az-logo-light {
+  font: 400 28px var(--az-label);
+}
+
+/* ------------------------------------------------------------ masthead -- */
+
+.az-tabs {
+  height: 71px;
+}
+
+.az-navband {
+  height: 28px;
+  background: var(--az-teal);
+}
+
+.az-hello {
+  height: 16px;
+  background: #ffffee;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- body -- */
+
+.az-body {
+  display: flex;
+  align-items: flex-start;
+  margin-top: 20px;
+}
+
+.az-left {
+  flex: none;
+  width: 171px;
+  margin-right: 8px;
+}
+
+.az-main {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* --------------------------------------------------------- left column -- */
+
+.az-left > * + * {
+  margin-top: 20px;
+}
+
+.az-box {
+  border: 1px solid var(--az-khaki);
+  padding: 4px;
+  background: #fff;
+}
+
+.az-zshops {
+  display: flow-root;
+}
+
+.az .az-zshops-thumb {
+  float: left;
+  width: 45px;
+  height: 45px;
+  margin: 0 4px;
+  line-height: 0;
+}
+
+.az-panel > .az-art {
+  display: block;
+}
+
+.az-panel-body {
+  border: 1px solid var(--az-slate);
+  padding: 4px;
+  background: #fff;
+}
+
+.az-search {
+  position: relative;
+  height: 69px;
+  background: #ffcc66;
+}
+
+/* Both fields wear the hairline frame Windows 7 gave text boxes. */
+.az .az-select,
+.az .az-input {
+  position: absolute;
+  left: 4px;
+  margin: 0;
+  border: 1px solid;
+  border-color: #abadb3 #dbdfe6 #e3e9ef #e2e3ea;
+  border-radius: 0;
+  background-color: #fff;
+  color: #000;
+  font: 400 13.33px var(--az-arial);
+}
+
+.az .az-select {
+  top: 4px;
+  width: 136px;
+  height: 20px;
+  padding: 1px 18px 0 4px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='4' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h7v1H0zM1 1h5v1H1zM2 2h3v1H2zM3 3h1v1H3z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 4px top 8px;
+  line-height: 17px;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.az .az-input {
+  top: 24px;
+  width: 119px;
+  height: 22px;
+  padding: 2px;
+  line-height: 16px;
+}
+
+.az .az-go {
+  position: absolute;
+  left: 127px;
+  top: 26px;
+  width: 21px;
+  height: 21px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  line-height: 0;
+  cursor: pointer;
+}
+
+.az-browse li {
+  padding: 3px;
+}
+
+.az-bullet {
+  color: var(--az-link);
+}
+
+.az-cards {
+  line-height: 0;
+}
+
+.az-cards .az-art {
+  display: block;
+}
+
+/* ------------------------------------------------------- centre column -- */
+
+.az-float-left {
+  float: left;
+  margin-right: 3px;
+  line-height: 0;
+}
+
+.az-sun {
+  min-height: 20px;
+}
+
+.az-hero {
+  height: 125px;
+  margin-bottom: 20px;
+  line-height: 0;
+  text-align: center;
+}
+
+.az .az-hero img {
+  width: 200px;
+  height: 125px;
+  vertical-align: top;
+}
+
+.az-cover {
+  float: left;
+  margin: 3px 7px;
+  line-height: 0;
+}
+
+.az .az-cover-photo {
+  position: absolute;
+  left: 8px;
+  top: 0;
+  width: 63px;
+  height: 90px;
+}
+
+/* Keeps the burst drawn over the photo. */
+.az .az-cover-photo + svg {
+  position: relative;
+}
+
+.az-head {
+  height: 23px;
+  line-height: 0;
+}
+
+.az .az-sothebys-art {
+  float: left;
+  width: 100px;
+  height: 95px;
+  margin-right: 3px;
+  line-height: 0;
+}
+
+.az-duo {
+  clear: both;
+  display: grid;
+  margin-top: 20px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 5px;
+  width: 95%;
+  width: calc(round(down, (95% - 15px) / 2, 1px) * 2 + 15px);
+  padding: 5px;
+}
+
+.az-duo > div {
+  display: flow-root;
+  padding: 5px;
+}
+
+/* -------------------------------------------------------- right column -- */
+
+.az-new {
+  float: right;
+  width: 180px;
+  padding: 3px;
+}
+
+.az-new-box {
+  border: 1px solid var(--az-periwinkle);
+  background: #fff;
+}
+
+.az-new-hello {
+  text-align: center;
+}
+
+.az-new-row {
+  display: flex;
+  align-items: center;
+}
+
+.az-new-row > .az-new-icon {
+  flex: none;
+  padding: 2px;
+  line-height: 0;
+}
+
+.az-new-row > .az-new-text {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 2px;
+}
+
+.az-new-more {
+  padding: 2px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.az-new-more .az-art {
+  margin-right: 4px;
+  top: -1px;
+}
+
+.az-movers-row {
+  display: flex;
+  align-items: flex-start;
+}
+
+.az-movers-row > .az-movers-mark {
+  flex: none;
+  width: 20px;
+  padding: 1px;
+  line-height: 0;
+  text-align: center;
+}
+
+.az-movers-row > .az-movers-icon {
+  text-align: left;
+}
+
+.az-movers-row > .az-movers-text {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 1px;
+}
+
+.az-movers-all {
+  padding: 1px;
+}
+
+.az-movers-all .az-art {
+  margin: 0 4px;
+}
+
+.az-account-row {
+  display: flex;
+  align-items: flex-start;
+}
+
+.az-account-row > .az-account-icon {
+  flex: none;
+  width: 34px;
+  padding: 2px;
+  line-height: 0;
+}
+
+.az-account-row > .az-account-text {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 2px;
+}
+
+/* -------------------------------------------------------------- footer -- */
+
+.az-footer {
+  padding: 20px 0 8px;
+  text-align: center;
+}
+
+.az-rule {
+  height: 1px;
+  margin: 8px 0;
+  border: 0;
+  background: #808080;
+}
+
+.az-textonly {
+  text-align: left;
+}
+
+.az-help {
+  width: 838px;
+  max-width: 100%;
+  margin: 20px auto 0;
+  border: 1px solid #999;
+  text-align: left;
+}
+
+/* Thirds of the box, as whole pixels at its full width. */
+.az-help-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 279fr) minmax(0, 279fr) minmax(0, 278fr);
+}
+
+.az-help-columns > div,
+.az-help-note {
+  padding: 5px;
+}
+
+.az-help-note {
+  text-align: center;
+}
+
+.az-footer-links {
+  margin-top: 16px;
+}
